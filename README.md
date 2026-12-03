@@ -1,4 +1,4 @@
-# Venture Forge — Six Redesign Directions
+# Venture Forge — Redesign Directions
 
 Static HTML/CSS/JS prototypes of [ventureforgeaustin.org](https://www.ventureforgeaustin.org/). Six directions. Every version includes all six pages: Home, 2026 Event, Speakers, Vision, Partner, and FAQ.
 
@@ -11,7 +11,7 @@ Static HTML/CSS/JS prototypes of [ventureforgeaustin.org](https://www.venturefor
 | `v5-founders-club/` | Founders Club-inspired | Cinematic photo hero, line-lit serif copy, curtain headline, dot-matrix Texas map, wax-seal stats, voices wall, flat-lay, framed video. |
 | `v6-district/` | District Church-inspired | All-caps poster headlines, torn-paper edges, topographic texture, stamp badge, halftone cut-outs, numbered step cards, date-badge agenda cards. |
 
-`index.html` at the root links to all six. V5–V6 borrow layout, motion, and features from their reference sites but keep Venture Forge's own fonts, colors, logo, and wording.
+`index.html` at the root links to three: `v1-refresh/`, `v1b-refresh-plus/` (V1 with the PDF notes applied) and `v4-refresh-reworded/`. The other versions are kept and still load at their own URLs, but are no longer linked. V5–V6 borrow layout, motion, and features from their reference sites but keep Venture Forge's own fonts, colors, logo, and wording.
 
 ## Run locally
 
