@@ -12,6 +12,27 @@
   };
 
   const li = (name) => 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(name);
+  // Confirmed public LinkedIn profiles (found Dec 2026). Speakers not listed fall back to a LinkedIn people search.
+  const LI = 'https://www.linkedin.com/in/';
+  const profiles = {
+    'jenn-mazzola': 'jennifer-mazzola-372676184',
+    'mark-mcclain': 'markmcclainceo',
+    'joel-trammell': 'joeltrammell',
+    'jon-werner': 'jonwerner',
+    'renji-bijoy': 'renjibijoy',
+    'ryan-streeter': 'ryan-streeter-b743703b',
+    'cameron-deike': 'camerondeike',
+    'scott-harris': 'rsharris',
+    'noble-origins': 'brett-ender',
+    'jake-thomsen': 'jakethomsen',
+    'richard-cunningham': 'richard-cunningham-07626aa9',
+    'wesley-fang': 'wesleyfang',
+    'sean-riley': 'sean-riley-07a68a77',
+    'patrick-farrell': 'pdfarrell',
+    'todd-engstrom': 'toddengstrom',
+    'caren-kelleher': 'carenkelleher',
+    'luke-cochran': 'lukecochran'
+  };
 
   const speakers = [
     { slug: 'jenn-mazzola', name: 'Jenn Mazzola', org: 'Northpoint Austin', title: 'Master of Ceremonies', tag: 'MC', bio: '' },
@@ -35,7 +56,7 @@
     { slug: 'caren-kelleher', name: 'Caren Kelleher', org: 'Gold Rush Vinyl', title: 'Founder & CEO, Gold Rush Vinyl', bio: "Founder & CEO of Gold Rush Vinyl, the Austin pressing plant named one of Fast Company's Most Innovative Companies, and co-owner of Waterloo Records. A former Google Play and Songkick leader with a Harvard MBA, she was named Austin Business Journal's Best CEO of 2023." },
     { slug: 'ryan-okeefe', name: "Ryan O'Keefe", org: 'ATX Technology Prayer Breakfast', title: 'Co-founder & VP, ATX Tech Prayer Breakfast', bio: 'Co-founder and VP of the Austin Technology Prayer Breakfast, an annual gathering where Austin\'s tech community hears the gospel. Drawing on global missions, church staff leadership, and enterprise software sales, he inspires an "As You Go" faith at work.' },
     { slug: 'luke-cochran', name: 'Luke Cochran', org: 'PRAY ATX', title: 'Partner, Bovey & Cochran · Pray ATX', tag: 'Prayer Partner', bio: "Attorney and partner at Bovey & Cochran, PLLC, representing local governments across Texas. With his wife Haley, he stewards Pray ATX, a movement cultivating spaces across the city where people encounter God's presence in prayer." }
-  ].map((s) => Object.assign(s, { img: IMG + 'speakers/' + s.slug + '.jpg', linkedin: li(s.name) }));
+  ].map((s) => Object.assign(s, { img: IMG + 'speakers/' + s.slug + '.jpg', linkedin: profiles[s.slug] ? LI + profiles[s.slug] + '/' : li(s.name) }));
 
   /* Placeholder network members — swap for real attendees/alumni before launch. */
   const placeholders = [
