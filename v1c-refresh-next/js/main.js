@@ -1,4 +1,4 @@
-/* Venture Forge — V1c Refresh, next (clone of V1b): chrome, renderers, motion */
+/* Venture Forge — V1c Restructured Format: chrome, renderers, motion */
 (function () {
   const VF = window.VF;
   // Lion's Den: dark-lettered logo so it reads on light backgrounds
@@ -58,18 +58,23 @@
 
   /* ---------- Renderers ---------- */
   const speakerCard = (s) => `
-    <button class="speaker" type="button" aria-label="${esc(s.name)} — read bio">
+    <div class="speaker" role="button" tabindex="0" aria-label="${esc(s.name)}${s.bio ? ' — read bio' : ''}">
       <div class="ph frame">
         ${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}
         <img src="${s.img}" alt="${esc(s.name)}" loading="lazy">
         ${s.bio ? `<div class="bio"><p>${esc(s.bio)}</p></div>` : ''}
       </div>
-      <div class="meta"><div><h4>${esc(s.name)}</h4><p class="org">${esc(s.org)}</p></div>${s.bio ? '<span class="plus" aria-hidden="true">+</span>' : ''}</div>
-    </button>`;
+      <div class="meta"><div><h4>${esc(s.name)}</h4><p class="org">${esc(s.org)}</p></div>
+        <a class="li-btn" href="${s.linkedin}" target="_blank" rel="noopener" aria-label="${esc(s.name)} on LinkedIn"><span class="lbl">LinkedIn</span><span class="pl" aria-hidden="true">+</span></a>
+      </div>
+    </div>`;
 
   $$('[data-render="speakers-rail"]').forEach((el) => { el.innerHTML = VF.speakers.map(speakerCard).join(''); });
   $$('[data-render="speakers-grid"]').forEach((el) => { el.innerHTML = VF.speakers.map(speakerCard).join(''); });
-  $$('.speaker').forEach((b) => b.addEventListener('click', () => { if (b.closest('.rail.dragged')) return; b.classList.toggle('open'); }));
+  $$('.speaker').forEach((b) => {
+    b.addEventListener('click', (e) => { if (e.target.closest('.li-btn') || b.closest('.rail.dragged')) return; b.classList.toggle('open'); });
+    b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.li-btn')) { e.preventDefault(); b.classList.toggle('open'); } });
+  });
 
   $$('[data-render="showcase-logos"]').forEach((el) => {
     el.innerHTML = VF.showcase.map((c) => `<a href="${c.url}" target="_blank" rel="noopener" aria-label="${esc(c.name)}"><img src="${c.logo}" alt="${esc(c.name)}" loading="lazy"></a>`).join('');
@@ -92,7 +97,7 @@
   });
   $$('[data-render="schedule"]').forEach((el) => {
     el.innerHTML = VF.schedule.map((d) => `
-      <div class="day" data-reveal><h3>${esc(d.day)}</h3><p class="theme">${esc(d.theme)}</p>
+      <div class="day" data-reveal><h3>${esc(d.day)}</h3>
       <ol>${d.items.map(([t, s]) => `<li><time>${t}</time><span>${esc(s)}</span></li>`).join('')}</ol></div>`).join('');
   });
   $$('[data-render="tiers"]').forEach((el) => {

@@ -10,7 +10,7 @@ Static HTML/CSS/JS prototypes of [ventureforgeaustin.org](https://www.venturefor
 | `v5-founders-club/` | Founders Club-inspired | Cinematic photo hero, line-lit serif copy, curtain headline, dot-matrix Texas map, wax-seal stats, voices wall, flat-lay, framed video. |
 | `v6-district/` | District Church-inspired | All-caps poster headlines, torn-paper edges, topographic texture, stamp badge, halftone cut-outs, numbered step cards, date-badge agenda cards. |
 
-`index.html` at the root links to three: `v1b-refresh-plus/` (the Minor Upgrade with the PDF notes applied), `v1c-refresh-next/` (a copy of it for the next round of edits) and `v4-refresh-reworded/`. The original `v1-refresh/` was deleted. The other versions are kept and still load at their own URLs, but are no longer linked. V5–V6 borrow layout, motion, and features from their reference sites but keep Venture Forge's own fonts, colors, logo, and wording.
+`index.html` at the root links to three: `v1b-refresh-plus/` (1 · Original Upgrade), `v1c-refresh-next/` (2 · Restructured Format) and `v4-refresh-reworded/` (3 · Vision Expanded). The original `v1-refresh/` was deleted. The other versions are kept and still load at their own URLs, but are no longer linked. V5–V6 borrow layout, motion, and features from their reference sites but keep Venture Forge's own fonts, colors, logo, and wording.
 
 ## Run locally
 
