@@ -65,7 +65,9 @@
         ${s.bio ? `<div class="bio"><p>${esc(s.bio)}</p></div>` : ''}
       </div>
       <div class="meta"><div><h4>${esc(s.name)}</h4><p class="org">${esc(s.org)}</p></div>
-        <a class="li-btn" href="${s.linkedin}" target="_blank" rel="noopener" aria-label="${esc(s.name)} on LinkedIn"><span class="lbl">LinkedIn</span><span class="pl" aria-hidden="true">+</span></a>
+        ${s.links
+          ? `<span class="li-btn li-multi" tabindex="0" aria-label="LinkedIn profiles"><span class="lbl">${s.links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${esc(n)} on LinkedIn">${esc(n)}</a>`).join('')}</span><span class="pl" aria-hidden="true">+</span></span>`
+          : `<a class="li-btn" href="${s.linkedin}" target="_blank" rel="noopener" aria-label="${esc(s.name)} on LinkedIn"><span class="lbl">LinkedIn</span><span class="pl" aria-hidden="true">+</span></a>`}
       </div>
     </div>`;
 

@@ -12,11 +12,15 @@
   };
 
   const li = (name) => 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(name);
-  // Confirmed public LinkedIn profiles (found Dec 2026). Speakers not listed fall back to a LinkedIn people search.
+  // LinkedIn profiles (handles, or full URLs for company pages). Speakers not listed fall back to a LinkedIn people search.
   const LI = 'https://www.linkedin.com/in/';
   const profiles = {
     'jenn-mazzola': 'jennifer-mazzola-372676184',
     'mark-mcclain': 'markmcclainceo',
+    'rich-carney': 'inthecityforthecity',
+    'jeff-johns': 'jeffjohns505',
+    'derek-welborn': 'https://www.linkedin.com/company/saintswestern/',
+    'ryan-okeefe': 'ryanpatrickokeefe',
     'joel-trammell': 'joeltrammell',
     'jon-werner': 'jonwerner',
     'renji-bijoy': 'renjibijoy',
@@ -33,6 +37,9 @@
     'caren-kelleher': 'carenkelleher',
     'luke-cochran': 'lukecochran'
   };
+  const liUrl = (v) => (v.startsWith('http') ? v : LI + v + '/');
+  // Cards that feature more than one person get one LinkedIn link per person
+  const multi = { 'noble-origins': [['Brett Ender', 'brett-ender'], ['Harry Gray', 'harrison-gray-bb3a3649']] };
 
   const speakers = [
     { slug: 'jenn-mazzola', name: 'Jenn Mazzola', org: 'Northpoint Austin', title: 'Master of Ceremonies', tag: 'MC', bio: '' },
@@ -56,7 +63,8 @@
     { slug: 'caren-kelleher', name: 'Caren Kelleher', org: 'Gold Rush Vinyl', title: 'Founder & CEO, Gold Rush Vinyl', bio: "Founder & CEO of Gold Rush Vinyl, the Austin pressing plant named one of Fast Company's Most Innovative Companies, and co-owner of Waterloo Records. A former Google Play and Songkick leader with a Harvard MBA, she was named Austin Business Journal's Best CEO of 2023." },
     { slug: 'ryan-okeefe', name: "Ryan O'Keefe", org: 'ATX Technology Prayer Breakfast', title: 'Co-founder & VP, ATX Tech Prayer Breakfast', bio: 'Co-founder and VP of the Austin Technology Prayer Breakfast, an annual gathering where Austin\'s tech community hears the gospel. Drawing on global missions, church staff leadership, and enterprise software sales, he inspires an "As You Go" faith at work.' },
     { slug: 'luke-cochran', name: 'Luke Cochran', org: 'PRAY ATX', title: 'Partner, Bovey & Cochran · Pray ATX', tag: 'Prayer Partner', bio: "Attorney and partner at Bovey & Cochran, PLLC, representing local governments across Texas. With his wife Haley, he stewards Pray ATX, a movement cultivating spaces across the city where people encounter God's presence in prayer." }
-  ].map((s) => Object.assign(s, { img: IMG + 'speakers/' + s.slug + '.jpg', linkedin: profiles[s.slug] ? LI + profiles[s.slug] + '/' : li(s.name) }));
+  ].map((s) => Object.assign(s, { img: IMG + 'speakers/' + s.slug + '.jpg', linkedin: profiles[s.slug] ? liUrl(profiles[s.slug]) : li(s.name),
+    links: multi[s.slug] ? multi[s.slug].map(([n, h]) => [n, liUrl(h)]) : null }));
 
   /* Placeholder network members — swap for real attendees/alumni before launch. */
   const placeholders = [
