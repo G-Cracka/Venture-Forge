@@ -467,8 +467,8 @@ section { position: relative; }
    V1b — PDF notes
    ============================================================ */
 /* Slightly larger header logo */
-.logo img { height: 3.25rem; }
-.scrolled .logo img { height: 2.6rem; }
+.logo img { height: 2.6rem; }
+.scrolled .logo img { height: 2.3rem; }
 
 /* Nothing clipped: room for descenders and italic overhang */
 .hero h1 .line, .page-hero h1 .line { padding-bottom: .22em; margin-bottom: -.16em; padding-right: .1em; }
@@ -479,7 +479,10 @@ section { position: relative; }
 
 /* Vision page: still photo with gold corner accents */
 .vision-pic { position: relative; padding: 1.25rem; }
-@media (min-width: 961px) { .vision-pic { position: sticky; top: 7rem; } }
+@media (min-width: 961px) {
+  .vision-pic { position: sticky; top: calc(14svh - 1.25rem); }
+  .vision-pic .media { aspect-ratio: auto; height: 72svh; }
+}
 .vision-pic::before, .vision-pic::after { content: ''; position: absolute; width: 3.5rem; height: 3.5rem; border: 1px solid var(--gold-lo); pointer-events: none; }
 .vision-pic::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
 .vision-pic::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }

@@ -17,7 +17,7 @@
   header.className = 'site-header';
   header.innerHTML = `
     <div class="wrap bar">
-      <a class="logo" href="index.html" aria-label="Venture Forge Austin — home"><img src="${VF.IMG}logos/vf-logo-white.png" alt="Venture Forge Austin"></a>
+      <a class="logo" href="index.html" aria-label="Venture Forge Austin — home"><img src="${VF.IMG}logos/vf-logo.png" alt="Venture Forge Austin"></a>
       <nav class="nav" aria-label="Primary">${navLinks}<a class="btn" href="${VF.links.register}" target="_blank" rel="noopener">Register</a></nav>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>`;

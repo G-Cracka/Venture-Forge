@@ -462,3 +462,32 @@ section { position: relative; }
   .logo-wall > *, .showcase-strip a { aspect-ratio: auto; height: 5.5rem; padding: .75rem; }
   .logo-wall img, .showcase-strip img { max-height: 2.5rem; }
 }
+
+/* ============================================================
+   V1b — PDF notes
+   ============================================================ */
+/* Slightly larger header logo */
+.logo img { height: 2.6rem; }
+.scrolled .logo img { height: 2.3rem; }
+
+/* Nothing clipped: room for descenders and italic overhang */
+.hero h1 .line, .page-hero h1 .line { padding-bottom: .22em; margin-bottom: -.16em; padding-right: .1em; }
+.site-footer .giant { margin-bottom: 0; padding-bottom: .22em; line-height: .9; }
+
+/* "Other line" in place of 01 / 02 / 03 */
+.way .rule { display: block; width: 2.5rem; height: 1px; background: var(--gold-lo); margin-bottom: .25rem; }
+
+/* Vision page: still photo with gold corner accents */
+.vision-pic { position: relative; padding: 1.25rem; }
+@media (min-width: 961px) {
+  .vision-pic { position: sticky; top: calc(14svh - 1.25rem); }
+  .vision-pic .media { aspect-ratio: auto; height: 72svh; }
+}
+.vision-pic::before, .vision-pic::after { content: ''; position: absolute; width: 3.5rem; height: 3.5rem; border: 1px solid var(--gold-lo); pointer-events: none; }
+.vision-pic::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.vision-pic::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.media.still img { top: 0; height: 100%; }
+
+/* Join them in Austin: brighter, shifted right */
+.join--bright .bg img { opacity: .72; object-position: 30% 40%; transform: translateX(12%) scale(1.04); transform-origin: left center; }
+.join--bright .bg::after { background: linear-gradient(90deg, var(--bg) 22%, oklch(0.14 0 0 / .55) 50%, oklch(0.14 0 0 / .1)); }

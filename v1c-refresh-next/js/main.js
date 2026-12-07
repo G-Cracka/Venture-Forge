@@ -1,4 +1,4 @@
-/* Venture Forge — V1 Refresh: chrome, renderers, motion */
+/* Venture Forge — V1c Refresh, next (clone of V1b): chrome, renderers, motion */
 (function () {
   const VF = window.VF;
   // Lion's Den: dark-lettered logo so it reads on light backgrounds
@@ -17,7 +17,7 @@
   header.className = 'site-header';
   header.innerHTML = `
     <div class="wrap bar">
-      <a class="logo" href="index.html" aria-label="Venture Forge Austin — home"><img src="${VF.IMG}logos/vf-logo-white.png" alt="Venture Forge Austin"></a>
+      <a class="logo" href="index.html" aria-label="Venture Forge Austin — home"><img src="${VF.IMG}logos/vf-logo.png" alt="Venture Forge Austin"></a>
       <nav class="nav" aria-label="Primary">${navLinks}<a class="btn" href="${VF.links.register}" target="_blank" rel="noopener">Register</a></nav>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>`;
@@ -204,7 +204,7 @@
             n.textContent.split(/(\s+)/).forEach((w) => {
               if (!w) return;
               if (/^\s+$/.test(w)) { frag.append(w); return; }
-              const o = document.createElement('span'); o.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em';
+              const o = document.createElement('span'); o.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.16em;padding-right:.08em;margin-right:-.08em';
               const i = document.createElement('span'); i.style.display = 'inline-block'; i.className = 'w'; i.textContent = w; o.append(i); frag.append(o);
             });
             n.replaceWith(frag);
@@ -231,9 +231,9 @@
     $$('.movement').forEach((m) => ScrollTrigger.create({ trigger: m, start: 'top 80%', once: true, onEnter: () => m.classList.add('in') }));
 
     // Media parallax
-    $$('.media img, .media video, .banner img').forEach((img) => gsap.fromTo(img, { yPercent: img.closest('.media') ? -6.5 : -8 }, { yPercent: img.closest('.media') ? 6.5 : 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('.media:not(.still) img, .media:not(.still) video, .banner img').forEach((img) => gsap.fromTo(img, { yPercent: img.closest('.media') ? -6.5 : -8 }, { yPercent: img.closest('.media') ? 6.5 : 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     // Media clip wipe
-    $$('.media').forEach((m) => gsap.from(m, { clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 80%', once: true } }));
+    $$('.media:not(.still)').forEach((m) => gsap.from(m, { clipPath: 'inset(100% 0 0 0)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 80%', once: true } }));
 
     // Light sections: slide up over dark with angled edge
     $$('.cut-top').forEach((s) => gsap.fromTo(s, { clipPath: 'polygon(0 6vw, 50% 6vw, 100% 6vw, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 3.5vw, 50% 0vw, 100% 3.5vw, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 50%', scrub: true } }));
