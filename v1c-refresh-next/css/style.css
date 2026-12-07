@@ -515,17 +515,12 @@ section { position: relative; }
 }
 @media (max-width: 960px) { .sched-split { grid-template-columns: 1fr; } .sched-pic .media { aspect-ratio: 4/3; } }
 
-/* Two-person LinkedIn box (Noble Origins): opens into one button per founder */
-.speaker .li-multi { cursor: default; }
-.speaker .li-multi .lbl { display: flex; align-self: stretch; }
-.speaker .li-multi .lbl a { display: flex; align-items: center; padding: 0 .8rem; color: var(--gold); transition: background .3s; }
-.speaker .li-multi .lbl a + a { border-left: 1px solid oklch(0.78 0.13 85 / .45); }
-.speaker .li-multi .lbl a:hover, .speaker .li-multi .lbl a:focus-visible { background: oklch(0.78 0.13 85 / .14); }
-.speaker .li-multi .pl { border-left: 1px solid transparent; }
-.speaker .li-multi:hover .lbl, .speaker .li-multi:focus-within .lbl { max-width: 17rem; padding-left: 0; }
-.speaker .li-multi:hover .pl, .speaker .li-multi:focus-within .pl { border-left-color: oklch(0.78 0.13 85 / .45); }
+/* Two-person LinkedIn box (Noble Origins): one button per founder, stacked below */
+.speaker .li-multi { position: relative; cursor: default; }
+.speaker .li-multi .lbl, .speaker .li-multi:hover .lbl, .speaker .li-multi:focus-within .lbl { position: absolute; top: 100%; right: -1px; z-index: 3; max-width: none; overflow: visible; padding: .5rem 0 0; display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+.speaker .li-multi .lbl { opacity: 0; visibility: hidden; transform: translateY(-.35rem); transition: opacity .3s, transform .45s var(--ease), visibility .3s; }
+.speaker .li-multi:hover .lbl, .speaker .li-multi:focus-within .lbl { opacity: 1; visibility: visible; transform: none; }
+.speaker .li-multi .lbl a { display: flex; align-items: center; justify-content: center; height: 2rem; min-width: 8.5rem; padding: 0 .85rem; border: 1px solid oklch(0.78 0.13 85 / .45); background: var(--bg); color: var(--gold); transition: border-color .3s, background .3s; }
+.speaker .li-multi .lbl a:hover, .speaker .li-multi .lbl a:focus-visible { border-color: var(--gold); background: oklch(0.2 0.02 85); }
 .speaker .li-multi:focus-within { border-color: var(--gold); }
-/* Open over the name instead of squeezing it */
-.speaker .meta:has(.li-multi) { position: relative; }
-.speaker .meta:has(.li-multi) > div:first-child { padding-right: 2.75rem; }
-.speaker .li-multi { position: absolute; top: 1.1rem; right: 0; z-index: 2; }
+.rail:has(.li-multi) { padding-bottom: 3rem; }
